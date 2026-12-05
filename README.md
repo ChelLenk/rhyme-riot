@@ -56,7 +56,7 @@ Serve `game/` with any static server and open `index.html`:
 
 
 ```sh
-cd game && python3 -m http.server 80- 
+cd game && python3 -m http.server 8080
 # open http://localhost:8080/index.html
 ```
 

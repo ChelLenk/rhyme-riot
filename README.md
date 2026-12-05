@@ -56,7 +56,7 @@ Serve `game/` with any static server and open `index.html`:
 
 
 ```sh
-cd game && python3 -m http.server 8080
+cd game && python3 -m http.server 80- 
 # open http://localhost:8080/index.html
 ```
 
@@ -79,4 +79,11 @@ seconds. Neither changes the rules.
 - `game/input.js` — keyboard and mouse wiring.
 - `game/main.js` — boots the game and runs the frame loop.
 - `game/style.css` — the night-arcade look.
-- `main.ts` — hands the entry in: copies `game/` and `screenshots/` to
+- `main.ts` — hands the entry in: copies `game/` and `screenshots/` to `/output` (or `$MAKEFUN_OUTPUT_DIR`) and writes `/output/dossier.json`.
+- `screenshots/` — 4 real renders of the game in Chromium: title screen,
+  a round in progress, a blast, and the end of a round.
+- `vendor/makefun-game.ts` — make.fun's dossier library, copied unchanged
+  from the bounty kit's starter.
+
+## License
+MIT — see `LICENSE`.

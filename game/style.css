@@ -1,0 +1,325 @@
+/* style.css — the look of Rhyme Riot: a night-arcade cabinet.
+   Everything is drawn with CSS and the canvas; no images, no fonts
+   fetched from anywhere. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #0f0b26;
+  color: #f4f1ff;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+}
+
+.wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 14px 20px 20px;
+}
+
+/* ---- header ---- */
+
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: 2px;
+  color: #ffd166;
+  text-shadow: 0 3px 0 #7c2d12, 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+
+h1 span { color: #4ade80; }
+
+.tagline {
+  margin: 0;
+  font-size: 14px;
+  color: #c9c2f2;
+}
+
+/* ---- HUD ---- */
+
+.hud {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  background: #241b4d;
+  border: 1px solid #4c3d8f;
+  border-radius: 10px;
+  padding: 6px 14px;
+  min-width: 92px;
+}
+
+.stat .label {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #b7aef0;
+}
+
+.stat .value {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.stat .sub {
+  font-size: 11px;
+  color: #b7aef0;
+  min-height: 13px;
+}
+
+#lives { color: #fb7185; letter-spacing: 2px; }
+#combo { color: #ffd166; }
+
+.timer-wrap { flex: 1 1 220px; }
+
+.timer-bar-outer {
+  height: 12px;
+  background: #171233;
+  border: 1px solid #4c3d8f;
+  border-radius: 6px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+#timerBar {
+  height: 100%;
+  width: 100%;
+  background: #4ade80;
+  transition: width 0.2s linear;
+}
+
+#timerBar.low { background: #ef4444; }
+
+/* ---- stage: canvas + overlays ---- */
+
+.stage {
+  position: relative;
+  border: 3px solid #4c3d8f;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #171233;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 11, 38, 0.88);
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.overlay.hidden { display: none; }
+
+.panel {
+  max-width: 640px;
+  width: 100%;
+  text-align: center;
+}
+
+.panel h2 {
+  margin: 0 0 4px;
+  font-size: 44px;
+  letter-spacing: 3px;
+  color: #ffd166;
+}
+
+.panel h2 span { color: #4ade80; }
+
+.panel h3 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  color: #ffd166;
+}
+
+.panel p { margin: 8px 0; font-size: 15px; line-height: 1.5; }
+
+.rules {
+  text-align: left;
+  background: #241b4d;
+  border: 1px solid #4c3d8f;
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.rules li { margin: 4px 0; }
+.rules b { color: #ffd166; }
+
+.twist {
+  color: #4ade80;
+  font-weight: 700;
+}
+
+.keys {
+  font-size: 13px;
+  color: #c9c2f2;
+}
+
+.keys kbd {
+  background: #171233;
+  border: 1px solid #6b5bb5;
+  border-bottom-width: 3px;
+  border-radius: 5px;
+  padding: 1px 7px;
+  font-family: inherit;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ---- buttons ---- */
+
+button {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 26px;
+  cursor: pointer;
+  color: #1a1033;
+  background: #ffd166;
+  box-shadow: 0 4px 0 #b45309;
+  transition: transform 0.05s, box-shadow 0.05s;
+}
+
+button:hover { transform: translateY(-1px); }
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #b45309;
+}
+
+button.secondary {
+  background: #8b7ff0;
+  color: #fff;
+  box-shadow: 0 4px 0 #4c3d8f;
+}
+
+button.ghost {
+  background: transparent;
+  color: #c9c2f2;
+  border: 1px solid #6b5bb5;
+  box-shadow: none;
+  font-size: 14px;
+  padding: 9px 16px;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+}
+
+.button-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+/* ---- typing row ---- */
+
+.play-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  align-items: center;
+}
+
+#guess {
+  flex: 1;
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fff;
+  background: #241b4d;
+  border: 2px solid #6b5bb5;
+  border-radius: 10px;
+  padding: 10px 16px;
+  outline: none;
+  text-transform: lowercase;
+}
+
+#guess:focus { border-color: #ffd166; }
+
+#guess::placeholder { color: #7d73b8; }
+
+#guess.shake {
+  animation: shake 0.3s;
+  border-color: #ef4444;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
+
+.feedback {
+  min-height: 24px;
+  margin: 8px 2px 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.feedback.good { color: #4ade80; }
+.feedback.bad { color: #f87171; }
+
+.hint-line {
+  margin: 2px;
+  font-size: 13px;
+  color: #b7aef0;
+}
+
+/* ---- game over stats ---- */
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 20px;
+  text-align: left;
+  background: #241b4d;
+  border: 1px solid #4c3d8f;
+  border-radius: 10px;
+  padding: 14px 20px;
+  margin: 12px 0;
+  font-size: 16px;
+}
+
+.stats .label { color: #b7aef0; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+.stats .value { font-weight: 800; font-size: 22px; }
+
+footer {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #7d73b8;
+  text-align: center;
+}

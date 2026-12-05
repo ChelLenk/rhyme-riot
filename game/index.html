@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhyme Riot — a fast arcade rhyming game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>RHYME <span>RIOT</span></h1>
+    <p class="tagline">Blast drifting words by rhyming them — before they escape!</p>
+  </header>
+
+  <!-- HUD: score, combo, lives, clock, level, words blasted -->
+  <div class="hud">
+    <div class="stat"><div class="label">Score</div><div class="value" id="score">0</div></div>
+    <div class="stat"><div class="label">Combo</div><div class="value" id="combo">x1</div><div class="sub" id="comboCount"></div></div>
+    <div class="stat"><div class="label">Lives</div><div class="value" id="lives">♥♥♥</div></div>
+    <div class="stat timer-wrap"><div class="label">Time left — <span id="timer">1:30</span></div><div class="timer-bar-outer"><div id="timerBar"></div></div></div>
+    <div class="stat"><div class="label">Level</div><div class="value" id="level">Level 1</div></div>
+    <div class="stat"><div class="label">Blasted</div><div class="value" id="blasted">0</div></div>
+  </div>
+
+  <!-- Playfield with title / how-to / game-over overlays -->
+  <div class="stage">
+    <canvas id="field" width="1100" height="460"></canvas>
+
+    <div class="overlay" id="titleScreen">
+      <div class="panel">
+        <h2>RHYME <span>RIOT</span></h2>
+        <p class="twist">The twist: you don't shoot the word — you rhyme it. Type any word that
+        rhymes with a drifting word and it explodes.</p>
+        <ol class="rules">
+          <li><b>Words drift in from the left.</b> Type a rhyme of any drifting word, press <b>Enter</b>, and it blasts.</li>
+          <li><b>Any rhyme counts</b> — CAT can be blasted by HAT, BAT, MAT or CHAT. The word itself doesn't count.</li>
+          <li><b>A word that crosses the red DANGER line costs 1 life.</b> You have 3 lives.</li>
+          <li><b>Blasts in a row build a combo</b> — every 3 in a row raises your multiplier, up to x5.</li>
+          <li><b>90 seconds a round.</b> Words get faster and more crowded; every 5 blasts is a new level.</li>
+          <li><b>Stuck?</b> The Hint button (or H) reveals one rhyme for the word nearest the edge — for 15 points.</li>
+        </ol>
+        <p class="keys">Controls: type on your <kbd>keyboard</kbd>, <kbd>Enter</kbd> to fire a rhyme,
+        <kbd>H</kbd> for a hint, mouse to click the buttons.</p>
+        <div class="button-row">
+          <button id="start" type="button">▶ Start the riot</button>
+          <button id="howto" type="button" class="secondary">How to play</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="howtoPanel">
+      <div class="panel">
+        <h3>How to play</h3>
+        <ol class="rules">
+          <li><b>Words drift in from the left.</b> Type a rhyme of any drifting word, press <b>Enter</b>, and it blasts.</li>
+          <li><b>Any rhyme counts</b> — CAT can be blasted by HAT, BAT, MAT or CHAT. The word itself doesn't count.</li>
+          <li><b>A word that crosses the red DANGER line costs 1 life.</b> You have 3 lives.</li>
+          <li><b>Blasts in a row build a combo</b> — every 3 in a row raises your multiplier, up to x5.</li>
+          <li><b>90 seconds a round.</b> Words get faster and more crowded; every 5 blasts is a new level.</li>
+          <li><b>Stuck?</b> The Hint button (or H) reveals one rhyme for the word nearest the edge — for 15 points.</li>
+        </ol>
+        <p class="keys">Controls: type on your <kbd>keyboard</kbd>, <kbd>Enter</kbd> to fire a rhyme,
+        <kbd>H</kbd> for a hint, mouse to click the buttons.</p>
+        <p class="twist">What makes it unusual: most word games ask you to spell or find a word.
+        Rhyme Riot asks you to rhyme under pressure — your vocabulary is the ammo.</p>
+        <div class="button-row">
+          <button id="howtoClose" type="button">Got it!</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="overScreen">
+      <div class="panel">
+        <h3>Round over!</h3>
+        <p id="overReason">Time! The 90-second round is over.</p>
+        <div class="stats">
+          <div><div class="label">Final score</div><div class="value" id="finalScore">0</div></div>
+          <div><div class="label">Words blasted</div><div class="value" id="finalBlasted">0</div></div>
+          <div><div class="label">Best combo</div><div class="value" id="finalCombo">x1</div></div>
+          <div><div class="label">Rhyme accuracy</div><div class="value" id="finalAccuracy">0%</div></div>
+          <div><div class="label">Level reached</div><div class="value" id="finalLevel">1</div></div>
+          <div><div class="label">Tip</div><div class="value" style="font-size:15px">Rhyme fast, rhyme often.</div></div>
+        </div>
+        <div class="button-row">
+          <button id="playAgain" type="button">▶ Play again</button>
+          <button id="toTitle" type="button" class="secondary">Title screen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Typing row -->
+  <div class="play-row">
+    <input id="guess" type="text" placeholder="Type a rhyme, then press Enter…" autocomplete="off" autocapitalize="off" spellcheck="false" disabled>
+    <button id="hintButton" type="button" class="secondary" disabled>💡 Hint (−15)</button>
+    <button id="quit" type="button" class="ghost" disabled>✕ Quit</button>
+  </div>
+  <p class="feedback" id="feedback">Press Start, then rhyme the drifting words!</p>
+  <p class="hint-line" id="hint">Need a rhyme? Press H or the Hint button (−15 points).</p>
+
+  <footer>Rhyme Riot — an original arcade word game. No network, no accounts, no sounds: just you and your rhymes.</footer>
+</div>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
